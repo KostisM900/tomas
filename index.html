@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Κατάλογος · Bar</title>
+<meta name="description" content="Ο online κατάλογος του bar. Cocktails, αποστάγματα, κρασί και μεζέδες.">
+<meta name="theme-color" content="#07211B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07211B;
+  --surface:#0C2C24;
+  --surface-2:#123A30;
+  --line:rgba(111,227,190,.18);
+  --mint:#6FE3BE;
+  --mint-soft:#B7F0DC;
+  --muted:#79A395;
+  --cream:#EAF7F1;
+  --radius:14px;
+  --pad:20px;
+  --bar-h:76px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:radial-gradient(120% 55% at 50% -10%, rgba(111,227,190,.16), transparent 60%);
+  pointer-events:none;z-index:0;
+}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 var(--pad)}
+a{color:inherit}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:30;
+  background:rgba(7,33,27,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px var(--pad);max-width:680px;margin:0 auto}
+.logo{height:34px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.95}
+.eyebrow{
+  font-family:"Anek Greek",sans-serif;font-weight:600;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);
+}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 30px;text-align:center}
+.hero h1{
+  font-family:"Anek Greek",sans-serif;font-weight:800;
+  font-size:clamp(38px,13vw,66px);line-height:.94;letter-spacing:-.02em;
+  margin:10px 0 14px;text-transform:uppercase;
+}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p{margin:0 auto;max-width:34ch;color:var(--muted);font-size:15px}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;
+}
+.tagpill{
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  font-size:12px;color:var(--mint-soft);background:rgba(111,227,190,.05);
+}
+
+/* ---------- category nav ---------- */
+.nav{
+  position:sticky;top:59px;z-index:20;
+  background:rgba(7,33,27,.9);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-scroll{
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  padding:11px var(--pad);max-width:680px;margin:0 auto;
+}
+.nav-scroll::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--mint-soft);
+  border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:background .18s,color .18s,border-color .18s;
+}
+.chip[aria-current="true"]{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:600}
+
+/* ---------- sections ---------- */
+.section{padding:34px 0 6px;scroll-margin-top:118px}
+.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.section-head h2{
+  font-family:"Anek Greek",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(24px,7vw,34px);letter-spacing:-.01em;margin:0;
+}
+.section-head .rule{flex:1;height:1px;background:var(--line)}
+.section-head .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.section-note{margin:0 0 14px;font-size:13px;color:var(--muted)}
+
+/* ---------- item ---------- */
+.item{border-bottom:1px solid var(--line)}
+.item-btn{
+  width:100%;display:block;text-align:left;background:none;border:0;color:inherit;font:inherit;
+  padding:16px 0;cursor:pointer;
+}
+.item-row{display:flex;align-items:baseline;gap:10px}
+.item-name{font-weight:600;font-size:16.5px;letter-spacing:-.005em}
+.leader{
+  flex:1;height:1px;margin-bottom:4px;
+  background-image:radial-gradient(circle, var(--muted) 1px, transparent 1.2px);
+  background-size:6px 2px;background-repeat:repeat-x;opacity:.5;
+}
+.price{font-weight:600;font-variant-numeric:tabular-nums;color:var(--mint);white-space:nowrap}
+.item-desc{margin:5px 0 0;font-size:13.5px;color:var(--muted);max-width:52ch}
+.badge{
+  display:inline-block;margin-left:8px;vertical-align:2px;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  color:var(--ink);background:var(--mint-soft);border-radius:4px;padding:2px 6px;
+}
+.badge.ghost{background:transparent;color:var(--mint);border:1px solid var(--line)}
+
+.panel{overflow:hidden;height:0;transition:height .28s cubic-bezier(.4,0,.2,1)}
+.panel-inner{padding:0 0 18px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.specs li{
+  font-size:12px;color:var(--mint-soft);background:var(--surface-2);
+  border-radius:999px;padding:5px 11px;
+}
+.meta{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.add{
+  border:1px solid var(--mint);background:transparent;color:var(--mint);
+  border-radius:999px;padding:9px 18px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s;
+}
+.add:hover{background:var(--mint);color:var(--ink)}
+.add.added{background:var(--mint);color:var(--ink)}
+
+/* ---------- order bar ---------- */
+.orderbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  transform:translateY(120%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  background:rgba(12,44,36,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));
+}
+.orderbar.show{transform:translateY(0)}
+.orderbar-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tally strong{display:block;font-size:15px}
+.tally span{font-size:12px;color:var(--muted)}
+.open-list{
+  border:0;background:var(--mint);color:var(--ink);border-radius:999px;
+  padding:12px 20px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+}
+
+/* ---------- sheet ---------- */
+.backdrop{
+  position:fixed;inset:0;z-index:50;background:rgba(3,16,13,.6);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--surface);border-top:1px solid var(--line);
+  border-radius:22px 22px 0 0;padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom));
+  max-height:82vh;overflow-y:auto;
+  transform:translateY(101%);transition:transform .32s cubic-bezier(.4,0,.2,1);
+}
+.sheet.show{transform:translateY(0)}
+.sheet-inner{max-width:680px;margin:0 auto}
+.grabber{width:38px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 18px}
+.sheet h3{font-family:"Anek Greek",sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;margin:0 0 4px}
+.sheet-sub{margin:0 0 18px;font-size:13px;color:var(--muted)}
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line-name{flex:1;font-size:15px}
+.line-name small{display:block;color:var(--muted);font-size:12px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--mint);font:inherit;font-size:16px;line-height:1;cursor:pointer;
+}
+.qty span{min-width:16px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.line-price{width:64px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mint)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 6px;font-size:18px;font-weight:600}
+.total span:last-child{color:var(--mint);font-variant-numeric:tabular-nums}
+.empty{padding:26px 0;color:var(--muted);font-size:14px}
+.clear{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 0}
+
+/* ---------- footer ---------- */
+footer{padding:46px 0 40px;border-top:1px solid var(--line);margin-top:40px;text-align:center}
+footer p{margin:6px 0;font-size:13px;color:var(--muted)}
+footer .hours{color:var(--cream)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <img class="logo" src="https://i.imgur.com/kZHG8GX.png" alt="Λογότυπο μπαρ">
+    <span class="eyebrow">Κατάλογος</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Ηράκλειο · από το 2019</p>
+    <h1>Ό,τι <em>σερβίρουμε</em> απόψε</h1>
+    <p>Cocktails με κρητικά αποστάγματα, μικρή λίστα κρασιών και μεζέδες μέχρι τις 2.</p>
+    <div class="hero-meta">
+      <span class="tagpill">Wi-Fi: guest2026</span>
+      <span class="tagpill">Τιμές με ΦΠΑ</span>
+      <span class="tagpill">Κάρτα &amp; μετρητά</span>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="Κατηγορίες">
+  <div class="nav-scroll" id="chips"></div>
+</nav>
+
+<main class="wrap" id="menu"></main>
+
+<div class="wrap">
+  <footer>
+    <p class="hours">Δευτέρα – Κυριακή · 18:00 – 02:00</p>
+    <p>Ρούσου Χούρδου 12, Ηράκλειο</p>
+    <p>Για αλλεργιογόνα, ρώτησε το προσωπικό.</p>
+  </footer>
+</div>
+
+<div class="orderbar" id="orderbar">
+  <div class="orderbar-inner">
+    <div class="tally">
+      <strong id="tallyCount">0 προϊόντα</strong>
+      <span id="tallyTotal">€ 0,00</span>
+    </div>
+    <button class="open-list" id="openList">Δες τη λίστα</button>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-inner">
+    <div class="grabber"></div>
+    <h3 id="sheetTitle">Η λίστα μου</h3>
+    <p class="sheet-sub">Δείξ' τη στο μπαρ ή κράτα την για να θυμάσαι τι πήρες.</p>
+    <div id="lines"></div>
+    <div class="total"><span>Σύνολο</span><span id="sheetTotal">€ 0,00</span></div>
+    <button class="clear" id="clearList">Καθάρισε τη λίστα</button>
+  </div>
+</div>
+
+<script>
+const MENU = [
+  {
+    id:"signature", title:"Signature", note:"Δικές μας συνταγές, φτιαγμένες με ό,τι βγάζει το νησί.",
+    items:[
+      {id:"s1", name:"Θυμάρι &amp; Καπνός", price:11.5, badge:"House",
+       desc:"Τσικουδιά, θυμαρίσιο μέλι, λεμόνι, καπνιστό ρόσμαρι.",
+       specs:["Τσικουδιά","Θυμαρίσιο μέλι","Λεμόνι Κρήτης","Καπνιστό ρόσμαρι"], glass:"Coupe", abv:"18%"},
+      {id:"s2", name:"Μέντα Νο.7", price:10.5,
+       desc:"Λευκό ρούμι, φρέσκος δυόσμος, αγγούρι, σόδα.",
+       specs:["Λευκό ρούμι","Δυόσμος","Αγγούρι","Σόδα"], glass:"Highball", abv:"12%"},
+      {id:"s3", name:"Μαστίχα Spritz", price:9.5, badge:"Νέο",
+       desc:"Μαστίχα Χίου, prosecco, σόδα, φλούδα περγαμόντο.",
+       specs:["Μαστίχα Χίου","Prosecco","Σόδα","Περγαμόντο"], glass:"Ποτήρι κρασιού", abv:"11%"},
+      {id:"s4", name:"Ρακόμελο Sour", price:10.0,
+       desc:"Ρακόμελο, λεμόνι, ασπράδι, κανέλα.",
+       specs:["Ρακόμελο","Λεμόνι","Ασπράδι αυγού","Κανέλα"], glass:"Rocks", abv:"16%"},
+      {id:"s5", name:"Χαρούπι Old Fashioned", price:12.0,
+       desc:"Bourbon, σιρόπι χαρουπιού, πικρά καρυδιού.",
+       specs:["Bourbon","Σιρόπι χαρουπιού","Πικρά καρυδιού"], glass:"Rocks", abv:"32%"}
+    ]
+  },
+  {
+    id:"classics", title:"Κλασικά", note:"Όπως πρέπει να είναι.",
+    items:[
+      {id:"c1", name:"Negroni", price:9.0, desc:"Gin, Campari, γλυκό βερμούτ.", specs:["Gin","Campari","Βερμούτ"], glass:"Rocks", abv:"24%"},
+      {id:"c2", name:"Espresso Martini", price:10.0, desc:"Βότκα, espresso, λικέρ καφέ.", specs:["Βότκα","Espresso","Λικέρ καφέ"], glass:"Coupe", abv:"18%"},
+      {id:"c3", name:"Daiquiri", price:9.0, desc:"Λευκό ρούμι, λάιμ, ζάχαρη.", specs:["Λευκό ρούμι","Λάιμ","Σιρόπι ζάχαρης"], glass:"Coupe", abv:"20%"},
+      {id:"c4", name:"Margarita", price:9.5, desc:"Tequila, triple sec, λάιμ, αλάτι.", specs:["Tequila","Triple sec","Λάιμ"], glass:"Coupe", abv:"22%"},
+      {id:"c5", name:"Whisky Sour", price:9.5, desc:"Bourbon, λεμόνι, ασπράδι, πικρά.", specs:["Bourbon","Λεμόνι","Ασπράδι αυγού"], glass:"Rocks", abv:"20%"}
+    ]
+  },
+  {
+    id:"spirits", title:"Αποστάγματα", note:"Σερβίρονται σε δόση 40ml.",
+    items:[
+      {id:"a1", name:"Τσικουδιά χύμα", price:3.5, desc:"Από αποστακτήριο στους Αρχάνες.", specs:["40ml"], glass:"Σφηνάκι", abv:"40%"},
+      {id:"a2", name:"Ρακόμελο", price:4.0, desc:"Ζεστό ή κρύο.", specs:["40ml"], glass:"Σφηνάκι", abv:"30%"},
+      {id:"a3", name:"Μαστίχα Χίου", price:5.0, desc:"Παγωμένη.", specs:["40ml"], glass:"Σφηνάκι", abv:"24%"},
+      {id:"a4", name:"Single malt 12 ετών", price:9.0, desc:"Speyside, με νερό ή σκέτο.", specs:["40ml"], glass:"Tumbler", abv:"43%"},
+      {id:"a5", name:"Gin premium", price:8.0, desc:"Με tonic της επιλογής σου.", specs:["40ml","+ tonic"], glass:"Copa", abv:"45%"}
+    ]
+  },
+  {
+    id:"beer", title:"Μπύρες", note:"Όλες σε παγωμένο ποτήρι.",
+    items:[
+      {id:"b1", name:"Χαρμάνι Pilsner", price:5.0, desc:"Ελληνική μικροζυθοποιία, βαρέλι 330ml.", specs:["330ml","Βαρέλι"], glass:"Ποτήρι", abv:"5%"},
+      {id:"b2", name:"Κρητική IPA", price:6.0, desc:"Εσπεριδοειδή και ρητίνη, φιάλη 330ml.", specs:["330ml","Φιάλη"], glass:"Ποτήρι", abv:"6.2%"},
+      {id:"b3", name:"Weiss", price:5.5, desc:"Αθόλωτη σίτου, φιάλη 500ml.", specs:["500ml","Φιάλη"], glass:"Weizen", abv:"5.4%"},
+      {id:"b4", name:"Stout", price:6.0, desc:"Καφές και σοκολάτα, φιάλη 330ml.", specs:["330ml","Φιάλη"], glass:"Ποτήρι", abv:"5.8%"}
+    ]
+  },
+  {
+    id:"wine", title:"Κρασί", note:"Ποτήρι 150ml ή φιάλη 750ml.",
+    items:[
+      {id:"w1", name:"Βηλάνα, λευκό", price:5.5, desc:"Πεζά Ηρακλείου. Λεμόνι και λευκό άνθος.", specs:["150ml","Φιάλη 24€"], glass:"Λευκού", abv:"12.5%"},
+      {id:"w2", name:"Βιδιανό, λευκό", price:6.5, desc:"Ώριμο ροδάκινο, στρογγυλό στόμα.", specs:["150ml","Φιάλη 30€"], glass:"Λευκού", abv:"13%"},
+      {id:"w3", name:"Κοτσιφάλι – Μανδηλαριά, ερυθρό", price:6.0, desc:"Κόκκινα φρούτα και μπαχαρικό.", specs:["150ml","Φιάλη 27€"], glass:"Ερυθρού", abv:"13.5%"},
+      {id:"w4", name:"Ροζέ", price:5.5, desc:"Φράουλα, στεγνό φινίρισμα.", specs:["150ml","Φιάλη 24€"], glass:"Λευκού", abv:"12%"}
+    ]
+  },
+  {
+    id:"soft", title:"Χωρίς αλκοόλ", note:"Ίδια δουλειά, χωρίς το ποτό.",
+    items:[
+      {id:"n1", name:"Δυόσμος &amp; Λάιμ", price:6.0, badge:"0%", desc:"Δυόσμος, λάιμ, σόδα, λίγο αλάτι.", specs:["Δυόσμος","Λάιμ","Σόδα"], glass:"Highball", abv:"0%"},
+      {id:"n2", name:"Πράσινο μήλο &amp; βασιλικός", price:6.0, badge:"0%", desc:"Φρέσκος χυμός μήλου, βασιλικός, τζίντζερ.", specs:["Μήλο","Βασιλικός","Τζίντζερ"], glass:"Coupe", abv:"0%"},
+      {id:"n3", name:"Λεμονάδα σπιτική", price:4.5, desc:"Στιφτή, με λίγη ζάχαρη.", specs:["Λεμόνι","Σόδα"], glass:"Highball", abv:"0%"},
+      {id:"n4", name:"Espresso freddo", price:3.5, desc:"Μονός ή διπλός.", specs:["Espresso"], glass:"Ποτήρι", abv:"0%"}
+    ]
+  },
+  {
+    id:"bites", title:"Στο πιάτο", note:"Κουζίνα μέχρι τη 01:00.",
+    items:[
+      {id:"f1", name:"Ντάκος", price:6.5, desc:"Κρίθινο παξιμάδι, ντομάτα, ξινομυζήθρα.", specs:["Vegetarian"], glass:"", abv:""},
+      {id:"f2", name:"Πιατέλα τυριών", price:12.0, desc:"Τρία κρητικά τυριά, μέλι, καρύδια.", specs:["Για 2"], glass:"", abv:""},
+      {id:"f3", name:"Απάκι", price:9.0, desc:"Καπνιστό χοιρινό, λεμόνι, ρίγανη.", specs:["Ζεστό"], glass:"", abv:""},
+      {id:"f4", name:"Πατάτες με θυμάρι", price:5.0, desc:"Τηγανητές, με φλούδα.", specs:["Vegan"], glass:"", abv:""},
+      {id:"f5", name:"Ελιές &amp; ξηροί καρποί", price:4.0, desc:"Το κερασμένο, αν κάτσεις στην μπάρα.", specs:["Vegan"], glass:"", abv:""}
+    ]
+  }
+];
+
+const euro = n => "€ " + n.toFixed(2).replace(".", ",");
+const byId = {};
+MENU.forEach(s => s.items.forEach(i => byId[i.id] = i));
+
+/* ----- render ----- */
+const menuEl = document.getElementById("menu");
+const chipsEl = document.getElementById("chips");
+
+MENU.forEach(sec => {
+  const chip = document.createElement("button");
+  chip.className = "chip";
+  chip.type = "button";
+  chip.textContent = sec.title;
+  chip.dataset.target = sec.id;
+  chip.addEventListener("click", () => {
+    document.getElementById(sec.id).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  chipsEl.appendChild(chip);
+
+  const section = document.createElement("section");
+  section.className = "section";
+  section.id = sec.id;
+  section.innerHTML =
+    '<div class="section-head"><h2>' + sec.title + '</h2><div class="rule"></div>' +
+    '<span class="count">' + sec.items.length + '</span></div>' +
+    '<p class="section-note">' + sec.note + '</p>';
+
+  sec.items.forEach(item => {
+    const wrap = document.createElement("div");
+    wrap.className = "item";
+    const specs = item.specs.map(s => "<li>" + s + "</li>").join("");
+    const meta = [item.glass ? "Ποτήρι: " + item.glass : "", item.abv ? "Αλκοόλ: " + item.abv : ""]
+      .filter(Boolean).map(m => "<span>" + m + "</span>").join("");
+    wrap.innerHTML =
+      '<button class="item-btn" type="button" aria-expanded="false">' +
+        '<div class="item-row">' +
+          '<span class="item-name">' + item.name +
+            (item.badge ? '<span class="badge' + (item.badge === "0%" ? " ghost" : "") + '">' + item.badge + '</span>' : '') +
+          '</span>' +
+          '<span class="leader"></span>' +
+          '<span class="price">' + euro(item.price) + '</span>' +
+        '</div>' +
+        '<p class="item-desc">' + item.desc + '</p>' +
+      '</button>' +
+      '<div class="panel"><div class="panel-inner">' +
+        '<ul class="specs">' + specs + '</ul>' +
+        (meta ? '<div class="meta">' + meta + '</div>' : '') +
+        '<button class="add" type="button" data-add="' + item.id + '">Πρόσθεσε στη λίστα</button>' +
+      '</div></div>';
+    section.appendChild(wrap);
+  });
+
+  menuEl.appendChild(section);
+});
+
+/* ----- expand / collapse ----- */
+menuEl.addEventListener("click", e => {
+  const btn = e.target.closest(".item-btn");
+  if (!btn) return;
+  const panel = btn.nextElementSibling;
+  const open = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!open));
+  panel.style.height = open ? "0px" : panel.firstElementChild.offsetHeight + "px";
+});
+
+/* ----- list state ----- */
+const list = new Map();
+const orderbar = document.getElementById("orderbar");
+const tallyCount = document.getElementById("tallyCount");
+const tallyTotal = document.getElementById("tallyTotal");
+const linesEl = document.getElementById("lines");
+const sheetTotal = document.getElementById("sheetTotal");
+
+function totals(){
+  let n = 0, sum = 0;
+  list.forEach((qty, id) => { n += qty; sum += qty * byId[id].price; });
+  return {n, sum};
+}
+
+function paint(){
+  const {n, sum} = totals();
+  orderbar.classList.toggle("show", n > 0);
+  tallyCount.textContent = n + (n === 1 ? " προϊόν" : " προϊόντα");
+  tallyTotal.textContent = euro(sum);
+  sheetTotal.textContent = euro(sum);
+
+  linesEl.innerHTML = "";
+  if (!n) {
+    linesEl.innerHTML = '<p class="empty">Η λίστα είναι άδεια. Πάτα ένα ποτό και μετά «Πρόσθεσε στη λίστα».</p>';
+    return;
+  }
+  list.forEach((qty, id) => {
+    const item = byId[id];
+    const row = document.createElement("div");
+    row.className = "line";
+    row.innerHTML =
+      '<div class="line-name">' + item.name + '<small>' + euro(item.price) + ' / τεμ.</small></div>' +
+      '<div class="qty">' +
+        '<button type="button" data-dec="' + id + '" aria-label="Ένα λιγότερο">−</button>' +
+        '<span>' + qty + '</span>' +
+        '<button type="button" data-inc="' + id + '" aria-label="Ένα ακόμα">+</button>' +
+      '</div>' +
+      '<div class="line-price">' + euro(qty * item.price) + '</div>';
+    linesEl.appendChild(row);
+  });
+}
+
+menuEl.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (!add) return;
+  const id = add.dataset.add;
+  list.set(id, (list.get(id) || 0) + 1);
+  add.textContent = "Προστέθηκε ✓";
+  add.classList.add("added");
+  setTimeout(() => { add.textContent = "Πρόσθεσε στη λίστα"; add.classList.remove("added"); }, 1200);
+  paint();
+});
+
+linesEl.addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]");
+  const dec = e.target.closest("[data-dec]");
+  if (inc) list.set(inc.dataset.inc, list.get(inc.dataset.inc) + 1);
+  if (dec) {
+    const id = dec.dataset.dec;
+    const q = list.get(id) - 1;
+    q > 0 ? list.set(id, q) : list.delete(id);
+  }
+  if (inc || dec) paint();
+});
+
+/* ----- sheet ----- */
+const sheet = document.getElementById("sheet");
+const backdrop = document.getElementById("backdrop");
+const openSheet = () => { sheet.classList.add("show"); backdrop.classList.add("show"); };
+const closeSheet = () => { sheet.classList.remove("show"); backdrop.classList.remove("show"); };
+document.getElementById("openList").addEventListener("click", openSheet);
+backdrop.addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+document.getElementById("clearList").addEventListener("click", () => { list.clear(); paint(); closeSheet(); });
+
+/* ----- scrollspy ----- */
+const chips = [...chipsEl.children];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    chips.forEach(c => c.setAttribute("aria-current", String(c.dataset.target === entry.target.id)));
+    const active = chips.find(c => c.dataset.target === entry.target.id);
+    if (active) chipsEl.scrollTo({left: active.offsetLeft - 20, behavior:"smooth"});
+  });
+}, {rootMargin:"-120px 0px -70% 0px"});
+document.querySelectorAll(".section").forEach(s => spy.observe(s));
+chips[0].setAttribute("aria-current", "true");
+
+paint();
+</script>
+</body>
+</html>
